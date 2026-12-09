@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RiFuus UGC Portfolio</title>
+<meta name="description" content="Ian Ferrer (RiFuus), creador de contenido UGC en Madrid. Vídeos para TikTok, Reels y anuncios para marcas y agencias.">
+<meta name="claude:search" content="Portfolio web de un creador de contenido UGC con base en Madrid. Muestra vídeos verticales hechos para marcas, servicios, formas de colaborar con precios orientativos, el proceso de trabajo y un formulario para pedir presupuesto. Estética de póster en rojo intenso sobre gris claro con tipografía condensada muy gruesa, como una landing page o media kit de creador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a creator's poster-style media kit, confident and punchy
+   IDEA the red Canva press-kit he already uses, turned into a printed fanzine poster you can scroll
+   PICTURE Ian's cut-out portrait bursting out of a giant red name, then a wall of 9:16 video frames
+   COLOUR ground light grey #efefef / white, dominant red #c8161d, ink #141010; night is the same red on near-black
+   TYPE Anton (heavy condensed, like the PDF) + Archivo
+   LAYOUT laptop: name across, portrait overlapping right, CTAs bottom-left; phone: name, portrait, buttons stacked */
+:root{color-scheme:light dark;--bg:light-dark(#efefef,#141010);--paper:light-dark(#ffffff,#1d1717);--ink:light-dark(#141010,#f3eeee);--mute:light-dark(#5b5252,#b9aeae);--red:#c8161d;--redk:light-dark(#c8161d,#ff4a4f);--line:light-dark(#d9d3d3,#3a3030)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,.d{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:.95;letter-spacing:-.005em;margin:0;text-transform:uppercase}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font-family:Anton,Impact,sans-serif;font-size:26px;color:var(--redk);text-decoration:none}
+.links{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center}
+.links a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 0}
+.links a:hover{color:var(--redk)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:700 15px/1 Archivo,sans-serif;text-decoration:none;border:2px solid var(--red);cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.chip:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.solid{background:var(--red);color:#fff}
+.ghost{background:transparent;color:var(--redk)}
+.links .btn{min-height:40px;padding:0 18px;color:#fff}
+/* hero */
+.hero{position:relative;background:var(--paper);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;gap:24px;padding:clamp(28px,4vw,56px) max(5vw,16px) 0}
+.name{font-size:clamp(84px,15vw,230px);color:var(--red);line-height:.84;position:relative;z-index:1}
+.name span{display:block}
+.who{display:flex;flex-direction:column;gap:20px;padding-bottom:clamp(28px,4vw,56px);position:relative;z-index:2}
+.tag{font-family:Anton,Impact,sans-serif;font-size:clamp(22px,2.6vw,32px);text-transform:uppercase;line-height:1.05}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--mute);font-size:15px}
+.meta b{color:var(--ink);font-weight:700}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.pic{position:relative;align-self:end;justify-self:end;width:min(100%,520px)}
+.pic::before{content:"";position:absolute;left:8%;right:4%;bottom:0;height:72%;background:var(--red);border-radius:50% 50% 0 0/40% 40% 0 0}
+.pic img{position:relative;width:100%;height:auto}
+.left{display:flex;flex-direction:column;gap:clamp(20px,3vw,36px)}
+/* brands ticker */
+.brands{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap}
+.track{display:inline-flex;gap:48px;padding:18px 0;animation:roll 32s linear infinite}
+.track span{font-family:Anton,Impact,sans-serif;font-size:clamp(22px,3vw,34px);text-transform:uppercase}
+.track span::after{content:"✦";margin-left:48px;font-size:.6em;vertical-align:middle}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
+/* section heads */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px;align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.head h2{font-size:clamp(56px,9vw,128px);color:var(--redk)}
+.head p{margin:0;max-width:52ch;color:var(--mute);font-size:17px}
+/* work */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:500 15px Archivo,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,44vw),1fr));gap:clamp(10px,1.6vw,20px)}
+.card{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:9/16;background:#222;text-decoration:none;color:#fff;display:block}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover img{transform:scale(1.04)}
+.card .cap{position:absolute;inset:auto 0 0 0;padding:44px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.card h3{font-size:clamp(22px,2.2vw,28px)}
+.card small{display:block;font-size:13px;opacity:.9;margin-top:4px}
+.card .fmt{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font:700 13px Archivo,sans-serif;padding:5px 10px;border-radius:999px}
+.card[hidden]{display:none}
+button.card{border:0;padding:0;cursor:pointer;font:inherit;width:100%;text-align:left}
+.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.play{position:absolute;top:50%;left:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(200,22,29,.92);display:grid;place-items:center;transition:transform .2s}
+.play::before{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.card:hover .play{transform:scale(1.1)}
+.card.on .play,.card.on .cap,.card.on .fmt{display:none}
+.card:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.faq{display:grid;gap:0;border-top:2px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-family:Anton,Impact,sans-serif;color:var(--redk);font-size:26px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0;color:var(--mute);max-width:70ch}
+.note{color:var(--mute);font-size:14px;margin:18px 0 0}
+/* services */
+.svc{background:var(--paper);border-block:1px solid var(--line)}
+.svcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));border-top:2px solid var(--ink)}
+.svcgrid div{padding:22px 20px 26px 0;border-bottom:1px solid var(--line)}
+.svcgrid h3{font-size:30px;margin-bottom:8px}
+.svcgrid p{margin:0;color:var(--mute);font-size:15.5px;max-width:34ch}
+.formats{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.formats span{border:1.5px solid var(--redk);color:var(--redk);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+/* packs */
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.pack{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px 24px;display:flex;flex-direction:column;gap:14px}
+.pack.hot{background:var(--red);border-color:var(--red);color:#fff}
+.pack h3{font-size:34px}
+.price{font-family:Anton,Impact,sans-serif;font-size:clamp(48px,5vw,64px);line-height:1;white-space:nowrap}
+.price small{font:500 15px Archivo,sans-serif;opacity:.85;margin-left:4px}
+.pack ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.pack li{padding-left:22px;position:relative}
+.pack li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--redk)}
+.pack.hot li::before{background:#fff}
+.pack .btn{margin-top:auto}
+.pack.hot .btn{background:#fff;color:var(--red);border-color:#fff}
+.extras{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px 24px;padding:20px 0 0;border-top:1px solid var(--line)}
+.extras div{display:flex;justify-content:space-between;gap:12px}
+.extras b{white-space:nowrap;color:var(--redk)}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.steps div{border-top:6px solid var(--red);padding-top:16px}
+.steps .n{font-family:Anton,Impact,sans-serif;font-size:72px;line-height:1;color:var(--redk)}
+.steps h3{font-size:28px;margin:6px 0 8px}
+.steps p{margin:0;color:var(--mute);font-size:15.5px}
+/* contact */
+.contact{background:var(--red);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.contact h2{font-size:clamp(64px,10vw,150px)}
+.contact p{font-size:17px;max-width:44ch}
+.direct{display:grid;gap:10px;margin-top:24px;font-size:18px}
+.direct a{font-weight:700;text-decoration:none;border-bottom:2px solid rgba(255,255,255,.5);width:fit-content}
+.direct a:hover{border-color:#fff}
+form{background:#fff;color:#141010;border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+input,textarea,select{font:16px Archivo,sans-serif;padding:12px 14px;border:1.5px solid #cfc7c7;border-radius:10px;background:#fff;color:#141010;width:100%}
+textarea{min-height:110px;resize:vertical}
+form .btn{width:100%}
+.out{display:none;background:#f6efef;border-radius:12px;padding:14px;font-size:15px}
+.out.on{display:block}
+.out pre{white-space:pre-wrap;font:14px/1.5 Archivo,sans-serif;margin:8px 0 12px}
+.out .cta .btn{min-height:44px}
+footer{padding:28px max(5vw,16px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--mute);font-size:14px;max-width:1240px;margin:0 auto}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.pic{justify-self:center;width:min(86%,420px);order:2}.who{padding-bottom:0}.left{order:1}.contact .wrap{grid-template-columns:minmax(0,1fr)}.links a:not(.btn){display:none}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.cta .btn{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">RiFuus</a>
+  <div class="links"><a href="#trabajos">Trabajos</a><a href="#servicios">Servicios</a><a href="#packs">Colaborar</a><a href="#proceso">Proceso</a><a href="#faq">FAQ</a><a class="btn solid" href="#contacto">Pide presupuesto</a></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="left">
+    <h1 class="name"><span>Ian</span><span>Ferrer</span></h1>
+    <div class="who">
+      <p class="tag">Creador UGC y estratega de contenido en Madrid</p>
+      <p style="margin:0;max-width:46ch;font-size:17px">Vídeos auténticos que parecen de un cliente real y venden como un anuncio. Me encargo de la idea, el guion, la grabación y la edición, listo para publicar o para ads.</p>
+      <div class="meta"><span><b>24</b> años</span><span><b>Madrid</b>, España</span><span><b>Español</b> nativo</span><span>TikTok · Instagram · Reels · Ads</span></div>
+      <div class="cta"><a class="btn solid" href="#contacto">Pide presupuesto</a><a class="btn ghost" href="#trabajos">Ver vídeos</a></div>
+    </div>
+  </div>
+  <div class="pic"><img src="img/ian.webp" alt="Ian Ferrer, RiFuus, con camiseta roja y collar de perlas" width="900" height="957"></div>
+</div></header>
+
+<div class="brands" aria-label="Marcas con las que he trabajado"><div class="track" id="track"></div></div>
+
+<section class="band" id="trabajos"><div class="wrap">
+  <div class="head"><h2>Trabajos</h2><p>Dale al play. Vídeos reales para marcas de alimentación, moda, suplementos, energía y eventos, y para agencias. Formato vertical 9:16, pensado para TikTok, Reels y anuncios.</p></div>
+  <div class="filters" role="group" aria-label="Filtrar por formato" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Tengo más vídeos y orgánico propio en <a href="https://www.tiktok.com/@riifuus">TikTok @riifuus</a>.</p>
+</div></section>
+
+<section class="band svc" id="servicios"><div class="wrap">
+  <div class="head"><h2>Qué hago</h2><p>No solo pongo la cara. Llevo la parte creativa de principio a fin para que la marca reciba un vídeo que ya funciona.</p></div>
+  <div class="svcgrid">
+    <div><h3>Ideación</h3><p>Ángulos y hooks pensados para tu producto y para cómo se consume en cada red.</p></div>
+    <div><h3>Guion</h3><p>Guiones cortos y naturales, con varias aperturas para probar en ads.</p></div>
+    <div><h3>Grabación</h3><p>En casa, en tienda, en la calle o en tu evento, con estética cuidada.</p></div>
+    <div><h3>Edición</h3><p>Ritmo, subtítulos, música y cortes listos para publicar.</p></div>
+    <div><h3>Dirección creativa</h3><p>Estrategia orgánica y coherencia entre piezas de una misma campaña.</p></div>
+  </div>
+  <div class="formats"><span>Anuncios UGC</span><span>Unboxing</span><span>Reseña de producto</span><span>Street interview</span><span>Cobertura de eventos</span><span>Tendencias y humor</span><span>Antes y después</span></div>
+</div></section>
+
+<section class="band" id="packs"><div class="wrap">
+  <div class="head"><h2>Colaborar</h2><p>Cada marca es distinta, así que no vendo paquetes cerrados. Estas son las formas en las que suelo trabajar y lo que cuesta de media, para que sepas por dónde empezamos.</p></div>
+  <div class="packs">
+    <div class="pack"><h3>Un vídeo</h3><div class="price">300–500 €</div><p style="margin:0;color:var(--mute)">Para probar cómo encaja tu marca con mi estilo.</p><ul><li>1 vídeo UGC de 15 a 60 s</li><li>Idea y guion incluidos</li><li>1 ronda de cambios</li><li>El precio depende de la complejidad: localización, actores o edición</li></ul><a class="btn solid" href="#contacto" data-pack="Un vídeo">Hablemos</a></div>
+    <div class="pack hot"><h3>Campaña de 3 vídeos</h3><div class="price">850 €<small>desde</small></div><p style="margin:0;opacity:.9">Lo que más piden las marcas que quieren testear en ads.</p><ul><li>3 vídeos con ángulos distintos</li><li>2 hooks extra por vídeo para testear</li><li>Versión con y sin subtítulos</li><li>2 rondas de cambios</li></ul><a class="btn" href="#contacto" data-pack="Campaña de 3 vídeos">Hablemos</a></div>
+    <div class="pack"><h3>A medida</h3><div class="price">Tú dirás</div><p style="margin:0;color:var(--mute)">Para agencias, eventos o colaboraciones largas.</p><ul><li>5 o más vídeos, o cobertura de evento</li><li>Publicación en mi cuenta o colab en Instagram</li><li>Tarifa por volumen</li><li>Te paso propuesta en 24 h</li></ul><a class="btn solid" href="#contacto" data-pack="A medida">Hablemos</a></div>
+  </div>
+  <div class="extras">
+    <div><span>Derechos de uso en ads (3 meses)</span><b>+ 30 %</b></div>
+    <div><span>Hook extra</span><b>+ 50 €</b></div>
+    <div><span>Material en bruto</span><b>+ 80 €</b></div>
+    <div><span>Entrega urgente en 48 h</span><b>+ 25 %</b></div>
+  </div>
+</div></section>
+
+<section class="band svc" id="proceso"><div class="wrap">
+  <div class="head"><h2>Cómo trabajo</h2><p>Un proceso corto y claro, para que la campaña esté lista en días y no en semanas.</p></div>
+  <div class="steps">
+    <div><div class="n">1</div><h3>Brief</h3><p>Me cuentas producto, objetivo y dónde se va a publicar. Si no hay brief, lo preparo yo.</p></div>
+    <div><div class="n">2</div><h3>Ideas y guion</h3><p>Te paso 2 o 3 ángulos con sus hooks. Eliges y cerramos guion.</p></div>
+    <div><div class="n">3</div><h3>Grabación y edición</h3><p>Grabo y edito con mi estilo o con tus guías de marca.</p></div>
+    <div><div class="n">4</div><h3>Entrega</h3><p>Recibes los vídeos listos, con sus versiones y los cambios incluidos.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap">
+  <div class="head"><h2>Preguntas</h2><p>Lo que suelen preguntarme marcas y agencias antes de cerrar una campaña.</p></div>
+  <div class="faq">
+    <details><summary>¿Trabajas con agencias?</summary><p>Sí. Puedo grabar con el brief y las guías de la agencia, entregar en sus plazos y con el nombre de archivo que pidan. Ya he hecho anuncios a través de agencia, como el de Elitex.</p></details>
+    <details><summary>¿Cuánto tardas en entregar?</summary><p>Normalmente entre 5 y 7 días desde que recibo el producto y cerramos guion. Si corre prisa, hay entrega urgente en 48 horas.</p></details>
+    <details><summary>¿Cómo me haces llegar el producto?</summary><p>Me lo envías a Madrid. Si es un evento, una tienda o un servicio, voy yo a grabarlo en persona.</p></details>
+    <details><summary>¿Puedo usar los vídeos en anuncios?</summary><p>Sí, con derechos de uso para ads. También puedo publicar desde mi cuenta con Spark Ads o como colaboración en Instagram si lo prefieres.</p></details>
+    <details><summary>¿Haces factura?</summary><p>Sí, emito factura por cada campaña.</p></details>
+  </div>
+</div></section>
+
+<section class="band contact" id="contacto"><div class="wrap">
+  <div>
+    <h2>Contáctame</h2>
+    <p>Cuéntame qué necesitas y te respondo en menos de 24 horas con ideas y presupuesto.</p>
+    <div class="direct">
+      <span>Email: <a href="mailto:contactorifuus@gmail.com">contactorifuus@gmail.com</a></span>
+      <span>TikTok: <a href="https://www.tiktok.com/@riifuus">@riifuus</a></span>
+      <span>Instagram: <a href="https://www.instagram.com/riifuus/">@riifuus</a></span>
+    </div>
+  </div>
+  <form id="f" name="contacto" method="POST" data-netlify="true" netlify-honeypot="web" novalidate><input type="hidden" name="form-name" value="contacto"><p hidden><label>No rellenar<input name="web"></label></p>
+    <div class="row"><label for="fn">Nombre<input id="fn" name="nombre" autocomplete="name" required></label><label for="fb">Marca o agencia<input id="fb" name="marca" required></label></div>
+    <div class="row"><label for="fe">Email<input id="fe" name="email" type="email" autocomplete="email" required></label>
+    <label for="fp">Tipo de colaboración<select id="fp" name="pack"><option>Aún no lo sé</option><option>Un vídeo</option><option>Campaña de 3 vídeos</option><option>A medida</option></select></label></div>
+    <label for="fm">Qué necesitas<textarea id="fm" name="mensaje" placeholder="Producto, número de vídeos, fechas, si es para ads u orgánico…"></textarea></label>
+    <button class="btn solid" type="submit">Enviar solicitud</button>
+    <div class="out" id="ok" aria-live="polite"><b>¡Recibido!</b> Te respondo en menos de 24 horas a tu email.</div>
+    <div class="out" id="out" aria-live="polite"><b>Tu mensaje está listo.</b> Envíalo a contactorifuus@gmail.com:<pre id="msg"></pre><div class="cta"><a class="btn solid" id="mail" href="#">Abrir en mi email</a><button class="btn ghost" type="button" id="copy">Copiar texto</button></div></div>
+  </form>
+</div></section>
+
+<footer><span>© 2026 Ian Ferrer · RiFuus · Creador UGC en Madrid</span><a href="#top">Volver arriba</a></footer>
+
+<script>
+{
+const work=[
+ {b:"M***shakes",f:"Producto",d:"Calendario, colaboración",v:"mlfshks-calendario"},
+ {b:"Zzen Labs",f:"Producto",d:"Reseña de suplemento",v:"zzen-labs"},
+ {b:"Elitex",f:"Anuncio",d:"Ad para agencia, con subtítulos",v:"elitex"},
+ {b:"M***shakes",f:"Producto",d:"Unboxing de Reyes",v:"mlfshks-reyes"},
+ {b:"Candy Fresh",f:"Evento",d:"Fiesta de Halloween",v:"candy-fresh"},
+ {b:"Nova Connect",f:"Tendencia",d:"Storytelling universitario",v:"nova-connect"},
+ {b:"Nocilla",f:"Producto",d:"Colab Nocilla x M***shakes",v:"nocilla"},
+ {b:"M***shakes",f:"Tendencia",d:"Humor con producto",v:"mlfshks-fitfixer"},
+ {b:"Scrap World",f:"Evento",d:"Cobertura de evento",v:"scrap-world"},
+ {b:"Endesa",f:"Evento",d:"Cobertura de evento",v:"endesa"},
+ {b:"Giovanillos",f:"Producto",d:"Presentación de pizza",i:"giovanillos"}];
+const brands=[...new Set(work.map(w=>w.b)),"Nocilla","Endesa"].filter((v,i,a)=>a.indexOf(v)===i);
+const t=document.getElementById("track");
+const once=brands.map(b=>`<span>${b}</span>`).join("");
+t.innerHTML=once+once+once+once;
+const grid=document.getElementById("grid");
+grid.innerHTML=work.map(w=>w.v?`<button type="button" class="card" data-f="${w.f}" data-v="${w.v}" aria-label="Reproducir vídeo para ${w.b}: ${w.d}"><img src="img/${w.v}.jpg" alt="" loading="lazy" width="540" height="960"><span class="play"></span><span class="fmt">${w.f}</span><span class="cap"><h3>${w.b}</h3><small>${w.d}</small></span></button>`:`<div class="card" data-f="${w.f}"><img src="img/${w.i}.jpg" alt="Vídeo UGC para ${w.b}" loading="lazy" width="540" height="960"><span class="fmt">${w.f}</span><div class="cap"><h3>${w.b}</h3><small>${w.d}</small></div></div>`).join("");
+grid.addEventListener("click",e=>{const c=e.target.closest("button.card");if(!c||c.classList.contains("on"))return;
+ grid.querySelectorAll("video").forEach(v=>v.pause());
+ const v=document.createElement("video");v.src=`v/${c.dataset.v}.mp4`;v.controls=true;v.playsInline=true;v.setAttribute("playsinline","");v.poster=`img/${c.dataset.v}.jpg`;
+ c.appendChild(v);c.classList.add("on");v.play().catch(()=>{});});
+const fs=["Todos",...new Set(work.map(w=>w.f))];
+const fl=document.getElementById("filters");
+fl.innerHTML=fs.map((f,i)=>`<button class="chip" type="button" aria-pressed="${i===0}" data-f="${f}">${f}</button>`).join("");
+fl.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const f=b.dataset.f;
+ fl.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));
+ grid.querySelectorAll(".card").forEach(c=>c.hidden=!(f==="Todos"||c.dataset.f===f));});
+document.querySelectorAll("[data-pack]").forEach(a=>a.addEventListener("click",()=>{document.getElementById("fp").value=a.dataset.pack}));
+const form=document.getElementById("f"),out=document.getElementById("out"),msg=document.getElementById("msg");
+form.addEventListener("submit",e=>{e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const miss=["fn","fb","fe"].filter(id=>!v(id));
+ ["fn","fb","fe"].forEach(id=>document.getElementById(id).style.borderColor=miss.includes(id)?"#c8161d":"");
+ if(miss.length){document.getElementById(miss[0]).focus();return}
+ const text=`Hola Ian,\n\nSoy ${v("fn")}, de ${v("fb")}.\nColaboración: ${v("fp")}\n\n${v("fm")||"Me gustaría hablar de una campaña UGC."}\n\nMi email: ${v("fe")}`;
+ const done=()=>{form.querySelectorAll("label,.row,button[type=submit]").forEach(x=>x.hidden=true);document.getElementById("ok").classList.add("on")};
+ const fallback=()=>{msg.textContent=text;document.getElementById("mail").href="mailto:contactorifuus@gmail.com?subject="+encodeURIComponent("Campaña UGC · "+v("fb"))+"&body="+encodeURIComponent(text);out.classList.add("on")};
+ fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(form)).toString()}).then(r=>r.ok?done():fallback()).catch(fallback);
+ return;
+ msg.textContent=text;
+ document.getElementById("mail").href="mailto:contactorifuus@gmail.com?subject="+encodeURIComponent("Campaña UGC · "+v("fb"))+"&body="+encodeURIComponent(text);
+ out.classList.add("on");});
+document.getElementById("copy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText("Para: contactorifuus@gmail.com\n\n"+msg.textContent);e.target.textContent="Copiado"}catch(_){e.target.textContent="Selecciona y copia el texto"}});
+}
+</script>
+</body>
+</html>
