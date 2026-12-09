@@ -6,7 +6,10 @@
 <title>RiFuus UGC Portfolio</title>
 <meta name="description" content="RiFuus, creador de contenido UGC en Madrid. Vídeos para TikTok, Reels y anuncios para marcas y agencias.">
 <meta name="claude:search" content="Portfolio web de un creador de contenido UGC con base en Madrid. Muestra vídeos verticales hechos para marcas, servicios, formas de colaborar con precios orientativos, el proceso de trabajo y un formulario para pedir presupuesto. Estética de póster en rojo intenso sobre gris claro con tipografía condensada muy gruesa, como una landing page o media kit de creador.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23c8161d%22/%3E%3Ctext x=%2232%22 y=%2248%22 font-family=%22Impact,Arial Black,sans-serif%22 font-size=%2244%22 fill=%22%23fff%22 text-anchor=%22middle%22%3ER%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#c8161d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -111,9 +114,14 @@ button.card{border:0;padding:0;cursor:pointer;font:inherit;width:100%;text-align
 .pack.hot li::before{background:#fff}
 .pack .btn{margin-top:auto}
 .pack.hot .btn{background:#fff;color:var(--red);border-color:#fff}
-.extras{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px 24px;padding:20px 0 0;border-top:1px solid var(--line)}
-.extras div{display:flex;justify-content:space-between;gap:12px}
-.extras b{white-space:nowrap;color:var(--redk)}
+.extras{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 40px;align-items:start}
+.extras h3{font-size:30px;color:var(--redk);grid-row:span 2}
+.extras ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 40px}
+.extras li{display:flex;align-items:baseline;gap:8px;font-size:16px}
+.extras li::after{content:"";order:1;flex:1;border-bottom:2px dotted var(--line);min-width:16px}
+.extras b{order:2;white-space:nowrap;color:var(--redk);font-weight:700}
+.extras p{margin:0;color:var(--mute);font-size:14px}
+@media(max-width:760px){.extras{grid-template-columns:minmax(0,1fr)}.extras h3{grid-row:auto}.extras ul{grid-template-columns:minmax(0,1fr)}}
 /* process */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
 .steps div{border-top:6px solid var(--red);padding-top:16px}
@@ -192,10 +200,14 @@ footer{padding:28px max(5vw,16px);display:flex;justify-content:space-between;fle
     <div class="pack"><h3>A medida</h3><div class="price">Tú dirás</div><p style="margin:0;color:var(--mute)">Para agencias, eventos o colaboraciones largas.</p><ul><li>5 o más vídeos, o cobertura de evento</li><li>Publicación en mi cuenta o colab en Instagram</li><li>Tarifa por volumen</li><li>Te paso propuesta en 24 h</li></ul><a class="btn solid" href="#contacto" data-pack="A medida">Hablemos</a></div>
   </div>
   <div class="extras">
-    <div><span>Derechos de uso en ads (3 meses)</span><b>+ 30 %</b></div>
-    <div><span>Hook extra</span><b>+ 50 €</b></div>
-    <div><span>Material en bruto</span><b>+ 80 €</b></div>
-    <div><span>Entrega urgente en 48 h</span><b>+ 25 %</b></div>
+    <h3>Extras</h3>
+    <ul>
+      <li><span>Derechos de uso en ads (3 meses)</span><b>+30 %</b></li>
+      <li><span>Hook extra</span><b>+50 €</b></li>
+      <li><span>Material en bruto</span><b>+80 €</b></li>
+      <li><span>Entrega urgente en 48 h</span><b>+25 %</b></li>
+    </ul>
+    <p>Se suman a cualquier forma de colaborar.</p>
   </div>
 </div></section>
 
