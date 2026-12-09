@@ -267,7 +267,7 @@ const work=[
  {b:"Nocilla",f:"Producto",d:"Colab Nocilla x M***shakes",v:"nocilla"},
  {b:"Scrap World",f:"Evento",d:"Cobertura de evento",v:"scrap-world"},
  {b:"Endesa",f:"Evento",d:"Cobertura de evento",v:"endesa"},
- {b:"Giovanillos",f:"Producto",d:"Presentación de pizza",i:"giovanillos"}];
+ {b:"Giovanillos",f:"Producto",d:"Presentación de pizza",v:"giovanillos"}];
 const brands=[...new Set(work.map(w=>w.b)),"Nocilla","Endesa"].filter((v,i,a)=>a.indexOf(v)===i);
 const t=document.getElementById("track");
 const once=brands.map(b=>`<span>${b}</span>`).join("");
